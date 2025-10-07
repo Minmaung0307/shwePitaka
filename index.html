@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShweTipiṭaka — ပိဋကတ်ဖတ်စက် (Myanmar)</title>
+  <title>ShweTipiṭaka — ပိဋကတ်ဖတ်စက် (မြန်မာ)</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <meta name="theme-color" content="#0ea5e9">
@@ -22,11 +22,15 @@
     </div>
   </div>
   <div class="actions">
-    <input id="q" class="search" placeholder="ရှာဖွေပါ… (Pāli / မြန်မာ)">
+    <input id="q" class="search" placeholder="ရှာဖွေပါ… (ပါဠိ / မြန်မာ)">
     <button id="btnSearch" class="btn">ရှာ</button>
     <div class="seg">
-      <button id="btnTheme" class="btn ghost" title="Theme">☀</button>
-      <button id="btnFont" class="btn ghost" title="Font">A⇄က</button>
+      <button id="btnTheme" class="btn ghost" title="အပြာ/အဖြူ">🌙</button>
+      <select id="langMode" class="btn ghost" title="ဖော်ပြပုံ">
+        <option value="both">နှစ်ခုစလုံး</option>
+        <option value="pali">ပါဠိသာ</option>
+        <option value="mm">မြန်မာသာ</option>
+      </select>
     </div>
     <button id="btnInstall" class="btn primary" style="display:none">App ထည့်သွင်း</button>
   </div>
@@ -35,12 +39,12 @@
 <main class="layout">
   <aside class="sidebar">
     <div class="panel">
-      <div class="panel-title">နိကာယ်များ</div>
-      <div id="nikayaList" class="chip-list"></div>
+      <div class="panel-title">ပိဋကသုံးပုဒ်</div>
+      <div id="pitakaList" class="chip-list"></div>
     </div>
     <div class="panel">
-      <div class="panel-title">စာရင်း</div>
-      <div id="suttaList" class="sutta-list"></div>
+      <div class="panel-title">အပိုင်း/သုတ်စာရင်း</div>
+      <div id="textList" class="sutta-list"></div>
     </div>
   </aside>
 
@@ -50,19 +54,19 @@
     <article id="reader" class="card">
       <div class="reader-head">
         <div>
-          <div id="suttaId" class="tag"></div>
-          <h2 id="suttaTitle" class="title"></h2>
-          <div id="suttaMeta" class="muted"></div>
+          <div id="textId" class="tag"></div>
+          <h2 id="textTitle" class="title"></h2>
+          <div id="textMeta" class="muted"></div>
         </div>
       </div>
-      <div id="suttaBody" class="reader-body"></div>
+      <div id="textBody" class="reader-body"></div>
     </article>
   </section>
 </main>
 
 <footer class="footer">
-  <div>© <span id="year"></span> ShweTipiṭaka • Offline PWA • Demo data</div>
-  <div class="muted">Dictionary: Pali→Myanmar (sample)</div>
+  <div>© <span id="year"></span> ShweTipiṭaka • Offline PWA • နမူနာဒေတာ</div>
+  <div class="muted">အဘိဓာန် (နမူနာ)</div>
 </footer>
 
 <script type="module" src="app.js"></script>

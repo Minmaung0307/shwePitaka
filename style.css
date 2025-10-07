@@ -72,7 +72,5 @@ body{
 .footer{ display:flex; justify-content:space-between; flex-wrap:wrap; padding:18px 16px; color:var(--muted) }
 .tooltip{ position:absolute; background:#111827; color:#fff; padding:8px 10px; border-radius:8px; border:1px solid #1f2937; transform:translate(-50%, -120%); pointer-events:none; white-space:nowrap; font-size:13px }
 .light .tooltip{ background:#111; color:#fff }
-.highlight{ background:rgba(234,179,8,.2) }
 .note{ color:var(--muted) }
 .result{ border:1px dashed var(--border); border-radius:14px; padding:12px; background:var(--card) }
-.result .hit{ font-weight:700 }
