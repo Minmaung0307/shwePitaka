@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0b1220;
+  --card:#0f172a;
+  --muted:#9aa4b2;
+  --text:#e5eef8;
+  --accent:#0ea5e9;
+  --accent-2:#22d3ee;
+  --chip:#1f2937;
+  --border:#1e293b;
+  --pali:#fef08a;
+}
+.light{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --text:#0f172a;
+  --accent:#0284c7;
+  --accent-2:#0ea5e9;
+  --chip:#eef2ff;
+  --border:#e5e7eb;
+  --pali:#7c3aed;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background:linear-gradient(120deg, #0b1220 0%, #0b1220 60%, #08243a 100%);
+}
+.light body, .light{
+  background:linear-gradient(120deg, #eef2ff 0%, #f8fafc 100%);
+}
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; backdrop-filter:saturate(150%) blur(8px);
+  background:rgba(11,18,32,0.6); border-bottom:1px solid var(--border);
+}
+.light .topbar{ background:rgba(255,255,255,0.7) }
+.brand{ display:flex; gap:10px; align-items:center }
+.logo{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-size:18px }
+.titles strong{ display:block; font-family:"Noto Serif", serif; letter-spacing:.2px }
+.titles small{ color:var(--muted) }
+.actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.search{ min-width:220px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text) }
+.btn{ padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer }
+.btn.primary{ background:linear-gradient(135deg,var(--accent),var(--accent-2)); border:none; color:#001223 }
+.btn.ghost{ background:transparent }
+.seg{ display:flex; gap:6px }
+.layout{ display:grid; grid-template-columns: 280px 1fr; gap:16px; padding:16px; }
+@media(max-width: 960px){ .layout{ grid-template-columns: 1fr } .sidebar{ order:2 } .content{ order:1 } }
+.sidebar{ position:sticky; top:62px; height:calc(100dvh - 62px); overflow:auto; padding-bottom:24px }
+.content{ min-height:60vh }
+.panel{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; margin-bottom:12px }
+.panel-title{ font-weight:700; margin-bottom:6px }
+.chip-list{ display:flex; flex-wrap:wrap; gap:8px }
+.chip{ padding:6px 10px; background:var(--chip); border-radius:999px; cursor:pointer; border:1px solid var(--border); color:var(--text); font-size:13px }
+.chip.active{ outline:2px solid var(--accent) }
+.sutta-list{ display:grid; gap:6px }
+.sutta-item{ display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:12px; border:1px solid var(--border); background:var(--card); cursor:pointer }
+.sutta-item:hover{ outline:2px solid var(--accent) }
+.tag{ display:inline-block; padding:3px 8px; background:var(--chip); border-radius:999px; font-size:12px }
+.card{ background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px }
+.reader-head{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start }
+.title{ margin:.2em 0 .4em; font-family:"Noto Serif", serif }
+.muted{ color:var(--muted) }
+.reader-body{ display:grid; gap:14px }
+.pali{ color:var(--pali); font-weight:700; font-family:"Noto Serif", serif; }
+.mm{ line-height:1.9 }
+.stack{ display:grid; gap:10px }
+.footer{ display:flex; justify-content:space-between; flex-wrap:wrap; padding:18px 16px; color:var(--muted) }
+.tooltip{ position:absolute; background:#111827; color:#fff; padding:8px 10px; border-radius:8px; border:1px solid #1f2937; transform:translate(-50%, -120%); pointer-events:none; white-space:nowrap; font-size:13px }
+.light .tooltip{ background:#111; color:#fff }
+.highlight{ background:rgba(234,179,8,.2) }
+.note{ color:var(--muted) }
+.result{ border:1px dashed var(--border); border-radius:14px; padding:12px; background:var(--card) }
+.result .hit{ font-weight:700 }

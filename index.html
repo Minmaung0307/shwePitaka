@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShweTipiṭaka — ပိဋကတ်ဖတ်စက် (Myanmar)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">☸</span>
+    <div class="titles">
+      <strong>ShweTipiṭaka</strong>
+      <small>ပိဋကတ်ဖတ်စက် (မြန်မာ)</small>
+    </div>
+  </div>
+  <div class="actions">
+    <input id="q" class="search" placeholder="ရှာဖွေပါ… (Pāli / မြန်မာ)">
+    <button id="btnSearch" class="btn">ရှာ</button>
+    <div class="seg">
+      <button id="btnTheme" class="btn ghost" title="Theme">☀</button>
+      <button id="btnFont" class="btn ghost" title="Font">A⇄က</button>
+    </div>
+    <button id="btnInstall" class="btn primary" style="display:none">App ထည့်သွင်း</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="panel-title">နိကာယ်များ</div>
+      <div id="nikayaList" class="chip-list"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">စာရင်း</div>
+      <div id="suttaList" class="sutta-list"></div>
+    </div>
+  </aside>
+
+  <section class="content">
+    <div id="results" class="stack" style="display:none"></div>
+
+    <article id="reader" class="card">
+      <div class="reader-head">
+        <div>
+          <div id="suttaId" class="tag"></div>
+          <h2 id="suttaTitle" class="title"></h2>
+          <div id="suttaMeta" class="muted"></div>
+        </div>
+      </div>
+      <div id="suttaBody" class="reader-body"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>© <span id="year"></span> ShweTipiṭaka • Offline PWA • Demo data</div>
+  <div class="muted">Dictionary: Pali→Myanmar (sample)</div>
+</footer>
+
+<script type="module" src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').then(() => {
+        console.log('SW registered');
+      }).catch(err=>console.warn('SW fail', err));
+    });
+  }
+</script>
+</body>
+</html>
